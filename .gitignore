@@ -1,0 +1,66 @@
+# Secrets and signing material: never commit these
+.env
+.env.*
+*.keystore
+*.jks
+*.p8
+*.p12
+*.pem
+*.key
+*.cer
+*.mobileprovision
+*.provisionprofile
+keystore.properties
+google-services.json
+GoogleService-Info.plist
+
+# Rust
+target/
+**/*.rs.bk
+
+# Android and Gradle
+.gradle/
+build/
+local.properties
+captures/
+.externalNativeBuild/
+.cxx/
+*.apk
+*.aab
+*.ap_
+*.dex
+
+# iOS and Xcode
+DerivedData/
+xcuserdata/
+*.xcuserstate
+*.xcframework/
+*.ipa
+*.dSYM/
+*.dSYM.zip
+.swiftpm/
+.build/
+
+# Audio: test audio must be self-made or public domain and is added explicitly
+*.mp3
+*.flac
+*.wav
+*.ogg
+*.opus
+*.m4a
+*.mp4
+*.aac
+*.aif
+*.aiff
+*.alac
+
+# Editors and operating systems
+.idea/
+*.iml
+.vscode/
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Local agent settings
+.claude/
