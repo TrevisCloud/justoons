@@ -1,2 +1,129 @@
-# justoons
-Free, offline music player for iOS and Android. No ads, no account, no tracking.
+# Justoons
+
+A free, offline music player for iOS and Android that plays the audio files you already own.
+
+**No ads. No account. No tracking.** The source code is public, and the app makes no network calls except Wi-Fi transfer on your own local network.
+
+> **Status:** early development. Nothing is playable yet. The [roadmap](#roadmap) shows what is built and what comes next.
+
+## Screenshots
+
+Screenshots will be added once the first screens exist.
+
+## Features
+
+Every feature below is planned for the first release. The [roadmap](#roadmap) gives the order and shows what is built.
+
+### Core
+
+- Library scan of the device's music, with search
+- Folder browsing
+- Playlists: create, edit, reorder, delete
+- Play queue
+- Equalizer
+- Lyrics, read from embedded tags and from `.lrc` files stored beside the track
+- Background playback with lock-screen and notification controls
+
+### Standout
+
+- Gapless playback
+- High-resolution output
+- Automatic tag and album-art cleanup
+- Wi-Fi transfer: upload music from a computer's browser on the same network, with no cable and no cloud
+- Sleep timer
+- A-B loop
+- Speed control without pitch change
+
+### Supported formats
+
+| Format | Decoder | Note |
+| --- | --- | --- |
+| MP3 | Symphonia | Gapless |
+| WAV | Symphonia | Gapless |
+| FLAC | Symphonia | Gapless |
+| OGG Vorbis | Symphonia | Gapless |
+| ALAC | Symphonia | Gapless at codec level; ALAC inside M4A goes through the platform decoder |
+| AIFF | Symphonia | Gapless |
+| AAC, M4A, MP4 audio | Platform decoder | Symphonia's AAC decoder and MP4 demuxer are not gapless, and it does not support HE-AAC |
+| Opus | Planned after release | Needs a third-party adapter that wraps libopus |
+
+An MP4 video file is supported by playing its audio track only.
+
+## Tech stack
+
+| Piece | Technology | Why |
+| --- | --- | --- |
+| Core | Rust | One implementation of decoding, library and DSP logic shared by both platforms |
+| Decoding | [Symphonia](https://github.com/pdeljanov/symphonia) | Pure Rust decoder and demuxer with gapless support for most formats |
+| Bindings | [UniFFI](https://github.com/mozilla/uniffi-rs) | Generates the Swift and Kotlin APIs from the Rust core |
+| Storage | SQLite | Embedded storage for the library, playlists and settings, with no server |
+| iOS app | Swift, SwiftUI | Native UI and the platform's own audio system |
+| Android app | Kotlin, Jetpack Compose | Native UI and the platform's own audio system |
+
+## Architecture overview
+
+All logic that can be shared lives once in a Rust core. Each platform adds a thin native app on top, and audio output always goes through the platform's own audio system.
+
+| Layer | Owns |
+| --- | --- |
+| Core (Rust) | Decoding, library scan, metadata, playlists, queue, equalizer and other DSP, lyrics parsing, Wi-Fi transfer server |
+| Bindings (UniFFI) | Generated Swift and Kotlin APIs over the core |
+| iOS app (SwiftUI) | UI, audio output, background playback, lock-screen controls, file access |
+| Android app (Jetpack Compose) | UI, audio output, media service, notification controls, file access |
+
+Playback path:
+
+1. The native app asks the core to open a track.
+2. The core decodes it to PCM and applies the equalizer and other DSP.
+3. The native app pulls PCM buffers from the core and writes them to the platform audio output.
+4. The core reports position, track changes and errors back through the bindings.
+
+AAC, M4A and MP4 audio, including ALAC inside M4A, are decoded by the platform decoder behind the same core interface. Every other format is decoded in the core.
+
+## Build instructions
+
+There is nothing to build yet. Each part gets its build, test and lint commands here in the pull request that adds it.
+
+### Core
+
+Not added yet.
+
+### iOS app
+
+Not added yet. iOS builds and tests run on a Mac with Xcode.
+
+### Android app
+
+Not added yet.
+
+## Project structure
+
+```
+/core        Rust workspace: decoder, library, dsp, transfer
+/bindings    UniFFI definitions and generated Swift and Kotlin code
+/ios         SwiftUI app
+/android     Jetpack Compose app
+/docs        Architecture notes, decision records, format support, GIT_WORKFLOW.md
+/.github     CI workflows and the pull request template
+```
+
+## Roadmap
+
+| # | Milestone | Scope | Status |
+| --- | --- | --- | --- |
+| 0 | Foundation | Repository, README skeleton, CI, bindings pipeline, empty apps | In progress |
+| 1 | Playback | Open a file, decode, output audio, play, pause, seek, background playback, lock-screen and notification controls | Planned |
+| 2 | Library | Scan, metadata, album art, folder browsing, search, SQLite storage | Planned |
+| 3 | Playlists and queue | Playlists, queue, shuffle, repeat, gapless playback, platform decoder path for AAC and MP4 | Planned |
+| 4 | Sound | Equalizer with presets and custom bands, high-resolution output | Planned |
+| 5 | Extras | Lyrics, sleep timer, A-B loop, tag and album-art cleanup | Planned |
+| 6 | Wi-Fi transfer | Local upload server in the core, upload page, on-device controls | Planned |
+| 7 | Release | Speed control without pitch change, accessibility pass, store listings, privacy labels, screenshots, submission | Planned |
+
+## License
+
+Copyright (C) 2026 TrevisCloud.
+
+Justoons is free software, licensed under the GNU General Public License, version 3 only (`GPL-3.0-only`). The full text is in [LICENSE](LICENSE).
+
+See also [CONTRIBUTING.md](CONTRIBUTING.md), [PRIVACY.md](PRIVACY.md), [CHANGELOG.md](CHANGELOG.md) and the [Git workflow](docs/GIT_WORKFLOW.md).
