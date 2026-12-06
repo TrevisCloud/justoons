@@ -52,7 +52,7 @@ jobs:
           java-version: 21
       - name: Install the Android NDK
         run: |
-          version=$(sed -n 's/.*ndkVersion = "\(.*\)".*//p' app/build.gradle.kts)
+          version=$(sed -n 's/.*ndkVersion = "\(.*\)".*/\1/p' app/build.gradle.kts)
           yes | "$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager" "ndk;$version" > /dev/null
       - name: Set up Gradle
         uses: gradle/actions/setup-gradle@v6
