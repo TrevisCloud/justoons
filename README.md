@@ -116,7 +116,25 @@ Each command builds the library first, so the generated code always matches it. 
 
 ### iOS app
 
-Not added yet. iOS builds and tests run on a Mac with Xcode.
+The iOS app is built and tested on a Mac. It is not built in CI. It needs, besides the Rust toolchain above:
+
+- Xcode 16 or later, with an iOS simulator installed
+
+Build the Rust core first, then build or test the app. Run the commands from the repository root:
+
+```sh
+./ios/build-core.sh                        # build the core for iOS and generate the Swift API
+
+xcodebuild -project ios/Justoons.xcodeproj -scheme Justoons     -destination 'generic/platform=iOS Simulator' build        # build the app
+
+xcodebuild -project ios/Justoons.xcodeproj -scheme Justoons     -destination 'platform=iOS Simulator,name=iPhone 17' test  # run the tests
+```
+
+Replace `iPhone 17` with a simulator you have; `xcrun simctl list devices available` lists them. To run the app, open `ios/Justoons.xcodeproj` in Xcode, pick a simulator and press Run.
+
+Run `./ios/build-core.sh` again whenever `core` or `bindings` changes. Xcode does not run it for you, and the project does not open cleanly until it has run once.
+
+The app runs on iOS 18 and later.
 
 ### Android app
 
