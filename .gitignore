@@ -47,6 +47,8 @@ xcuserdata/
 *.dSYM.zip
 .swiftpm/
 .build/
+# The Swift API that UniFFI generates: rebuilt with `ios/build-core.sh`
+ios/JustoonsCore/Sources/JustoonsCore/JustoonsCore.swift
 
 # Audio: ignored everywhere so that no copyrighted music is committed by accident.
 # Test audio must be self-made or public domain and lives in a tests/fixtures folder,

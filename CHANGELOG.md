@@ -14,3 +14,4 @@ All notable changes to Justoons are recorded here, with one entry per release.
 - Pinned versions: the Rust toolchain in `rust-toolchain.toml`, and a table of every pinned version in the README.
 - Architecture notes in `docs/ARCHITECTURE.md` and a decision record for each choice in `docs/decisions`.
 - Decoder in the core: opens MP3, FLAC and WAV files and decodes them to PCM, with gapless trimming for MP3. Not yet used by the apps.
+- iOS app shell: a SwiftUI app that loads the Rust core and shows its version, with a script that builds the core for iOS.
