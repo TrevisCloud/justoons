@@ -21,10 +21,8 @@ jobs:
         working-directory: core
     steps:
       - uses: actions/checkout@v7
-      - name: Install the Rust toolchain
-        run: |
-          rustup toolchain install stable --profile minimal --component rustfmt,clippy
-          rustup default stable
+      - name: Install the Rust toolchain pinned in rust-toolchain.toml
+        run: rustup toolchain install
       - name: Check formatting
         run: cargo fmt --all -- --check
       - name: Lint
@@ -40,11 +38,8 @@ jobs:
         working-directory: android
     steps:
       - uses: actions/checkout@v7
-      - name: Install the Rust toolchain and the Android targets
-        run: |
-          rustup toolchain install stable --profile minimal
-          rustup default stable
-          rustup target add aarch64-linux-android armv7-linux-androideabi x86_64-linux-android
+      - name: Install the Rust toolchain pinned in rust-toolchain.toml
+        run: rustup toolchain install
       - name: Install Java
         uses: actions/setup-java@v6
         with:
