@@ -86,7 +86,7 @@ Each part gets its build, test and lint commands here in the pull request that a
 
 ### Core
 
-The core needs a stable [Rust toolchain](https://rustup.rs), which includes Cargo, `rustfmt` and Clippy. Run every command from the `core` folder:
+The core needs [rustup](https://rustup.rs). The Rust version is pinned in `rust-toolchain.toml`, and rustup installs it, with `rustfmt`, Clippy and the Android and iOS targets, on the first `cargo` command. Run every command from the `core` folder:
 
 ```sh
 cd core
@@ -122,11 +122,6 @@ The Android app needs, besides the Rust toolchain above:
 
 - JDK 21
 - The Android SDK, with NDK version 27.1.12297006 installed from the SDK Manager. Gradle downloads the Android platform it needs when the SDK licenses are accepted
-- The Rust targets for Android:
-
-```sh
-rustup target add aarch64-linux-android armv7-linux-androideabi x86_64-linux-android
-```
 
 Run every command from the `android` folder. On Windows, use `gradlew.bat` in place of `./gradlew`:
 
@@ -144,6 +139,25 @@ Gradle runs Cargo itself: it generates the Kotlin bindings and builds the Rust l
 The app runs on Android 15 (API level 35) and later.
 
 CI builds the app and runs the unit tests and the lint on every pull request. The on-device tests need a device or emulator, so they are run locally.
+
+### Pinned versions
+
+Every version the build depends on is pinned in the repository. Change a version in the file listed here, and update this table in the same pull request.
+
+| What | Version | Where it is set |
+| --- | --- | --- |
+| Rust toolchain | 1.100.1 | `rust-toolchain.toml` |
+| UniFFI | 0.33.0, exact | `bindings/Cargo.toml` |
+| Other Rust dependencies | Exact versions | `core/Cargo.lock` |
+| Minimum Android version | Android 15 (API level 35) | `android/app/build.gradle.kts` |
+| Android target and compile API level | 37 and 37.1 | `android/app/build.gradle.kts` |
+| Android NDK | 27.1.12297006 | `android/app/build.gradle.kts` |
+| Gradle | 9.6.1 | `android/gradle/wrapper/gradle-wrapper.properties` |
+| Android Gradle plugin, Kotlin and Android libraries | See the file | `android/gradle/libs.versions.toml` |
+| JDK | 21 | `.github/workflows/ci.yml` |
+| Minimum iOS version | iOS 18 | The Xcode project, `ios/JustoonsCore/Package.swift` and `ios/build-core.sh` |
+
+Justoons supports the current release of each operating system and the two before it. When this was pinned those were Android 17, 16 and 15, and iOS 27, 26 and 18.
 
 ## Project structure
 
