@@ -80,6 +80,8 @@ Playback path:
 
 AAC, M4A and MP4 audio, including ALAC inside M4A, are decoded by the platform decoder behind the same core interface. Every other format is decoded in the core.
 
+The full description is in [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md), and the reason for each choice is in the [decision records](docs/decisions/README.md).
+
 ## Build instructions
 
 Each part gets its build, test and lint commands here in the pull request that adds it.

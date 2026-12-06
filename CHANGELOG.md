@@ -12,3 +12,4 @@ All notable changes to Justoons are recorded here, with one entry per release.
 - Bindings pipeline: UniFFI generates Swift and Kotlin for `version()` with `cargo bindgen swift` and `cargo bindgen kotlin`.
 - Android app shell: a Jetpack Compose app that loads the Rust core and shows its version, built and tested in CI.
 - Pinned versions: the Rust toolchain in `rust-toolchain.toml`, and a table of every pinned version in the README.
+- Architecture notes in `docs/ARCHITECTURE.md` and a decision record for each choice in `docs/decisions`.
