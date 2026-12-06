@@ -5,6 +5,7 @@ The Rust workspace shared by both apps: decoding, library scan, metadata, playli
 | Crate | Purpose |
 | --- | --- |
 | `justoons-core` | The crate both apps call into. For now it exposes only `version()` |
+| `justoons-decoder` | In `decoder`. Opens MP3, FLAC and WAV files and decodes them to PCM with Symphonia. Not yet reachable from the apps |
 
 ## Commands
 

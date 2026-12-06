@@ -177,7 +177,7 @@ Justoons supports the current release of each operating system and the two befor
 | # | Milestone | Scope | Status |
 | --- | --- | --- | --- |
 | 0 | Foundation | Repository, README skeleton, CI, bindings pipeline, empty apps | In progress |
-| 1 | Playback | Open a file, decode, output audio, play, pause, seek, background playback, lock-screen and notification controls | Planned |
+| 1 | Playback | Open a file, decode, output audio, play, pause, seek, background playback, lock-screen and notification controls | In progress |
 | 2 | Library | Scan, metadata, album art, folder browsing, search, SQLite storage | Planned |
 | 3 | Playlists and queue | Playlists, queue, shuffle, repeat, gapless playback, platform decoder path for AAC and MP4 | Planned |
 | 4 | Sound | Equalizer with presets and custom bands, high-resolution output | Planned |

@@ -1,0 +1,25 @@
+[package]
+name = "justoons-decoder"
+description = "Opens audio files and decodes them to PCM for Justoons."
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+authors.workspace = true
+repository.workspace = true
+publish.workspace = true
+
+[dependencies]
+# Each format is a feature, so only the formats Justoons decodes in the core are compiled in.
+symphonia = { version = "0.6.1", default-features = false, features = [
+    "flac",
+    "mp3",
+    "pcm",
+    "wav",
+    "id3v1",
+    "id3v2",
+    "opt-simd",
+] }
+
+[lints]
+workspace = true

@@ -30,11 +30,11 @@ Today the interface is one function, `version()`. Both apps show its result, whi
 
 ## The core
 
-`core` is a Cargo workspace. It holds one crate today, `justoons-core`. The areas below become crates as their milestones start:
+`core` is a Cargo workspace. It holds `justoons-core`, the crate the bindings call, and `justoons-decoder`. The areas below become crates as their milestones start:
 
 | Area | Milestone | Responsibility |
 | --- | --- | --- |
-| Decoder | 1 | Open a file and decode it to PCM with Symphonia |
+| Decoder | 1 | Open a file and decode it to PCM with Symphonia. Started: `justoons-decoder` decodes MP3, FLAC and WAV |
 | Library | 2 | Scan, read metadata, store and search in SQLite |
 | DSP | 4 | Equalizer and other processing |
 | Transfer | 6 | The local upload server for Wi-Fi transfer |
