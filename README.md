@@ -8,7 +8,7 @@ A free, offline music player for iOS and Android that plays the audio files you 
 
 ## Screenshots
 
-Screenshots will be added when the first screens are built in milestone 1.
+Screenshots will be added once the first screens exist.
 
 ## Features
 
@@ -77,6 +77,8 @@ Playback path:
 2. The core decodes it to PCM and applies the equalizer and other DSP.
 3. The native app pulls PCM buffers from the core and writes them to the platform audio output.
 4. The core reports position, track changes and errors back through the bindings.
+
+AAC, M4A and MP4 audio, including ALAC inside M4A, are decoded by the platform decoder behind the same core interface. Every other format is decoded in the core.
 
 ## Build instructions
 

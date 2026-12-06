@@ -11,6 +11,9 @@
 *.mobileprovision
 *.provisionprofile
 keystore.properties
+key.properties
+signing.properties
+*.pfx
 google-services.json
 GoogleService-Info.plist
 
@@ -20,6 +23,7 @@ target/
 
 # Android and Gradle
 .gradle/
+.kotlin/
 build/
 local.properties
 captures/
@@ -41,7 +45,9 @@ xcuserdata/
 .swiftpm/
 .build/
 
-# Audio: test audio must be self-made or public domain and is added explicitly
+# Audio: ignored everywhere so that no copyrighted music is committed by accident.
+# Test audio must be self-made or public domain and lives in a tests/fixtures folder,
+# which the last line of this block lets through.
 *.mp3
 *.flac
 *.wav
@@ -53,6 +59,7 @@ xcuserdata/
 *.aif
 *.aiff
 *.alac
+!**/tests/fixtures/**
 
 # Editors and operating systems
 .idea/
@@ -61,6 +68,3 @@ xcuserdata/
 .DS_Store
 Thumbs.db
 desktop.ini
-
-# Local agent settings
-.claude/

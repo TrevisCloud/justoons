@@ -4,7 +4,7 @@ Thank you for your interest in Justoons.
 
 ## Outside code is not accepted for now
 
-Justoons has a single maintainer, and pull requests from other people are not merged. The app is licensed under GPL version 3 and published on the App Store, which is only possible while one person holds the copyright to all of the code. Merging outside code would change that.
+Justoons has a single maintainer, and pull requests from other people are not merged. The app is licensed under GPL version 3 and will be published on the App Store, which is only possible while one person holds the copyright to all of the project's own code. Merging outside code would change that.
 
 ## What is welcome
 
