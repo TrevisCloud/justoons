@@ -118,7 +118,32 @@ Not added yet. iOS builds and tests run on a Mac with Xcode.
 
 ### Android app
 
-Not added yet.
+The Android app needs, besides the Rust toolchain above:
+
+- JDK 21
+- The Android SDK. Gradle downloads the platform and the NDK version it needs when the SDK licenses are accepted
+- The Rust targets for Android:
+
+```sh
+rustup target add aarch64-linux-android armv7-linux-androideabi x86_64-linux-android
+```
+
+Run every command from the `android` folder. On Windows, use `gradlew.bat` in place of `./gradlew`:
+
+```sh
+cd android
+./gradlew :app:assembleDebug               # build the debug app
+./gradlew :app:installDebug                # install it on a connected device or emulator
+./gradlew :app:testDebugUnitTest           # run the unit tests on this computer
+./gradlew :app:connectedDebugAndroidTest   # run the on-device tests on a connected device or emulator
+./gradlew :app:lintDebug                   # lint
+```
+
+Gradle runs Cargo itself: it generates the Kotlin bindings and builds the Rust library for each Android ABI as part of the build, so there is no separate step. The unit tests call the real Rust core, built for the computer they run on.
+
+The app runs on Android 15 (API level 35) and later.
+
+CI builds the app and runs the unit tests and the lint on every pull request. The on-device tests need a device or emulator, so they are run locally.
 
 ## Project structure
 

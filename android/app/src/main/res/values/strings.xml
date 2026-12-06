@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  SPDX-License-Identifier: GPL-3.0-only
+  Copyright (C) 2026 TrevisCloud
+-->
+<resources>
+    <string name="app_name" translatable="false">Justoons</string>
+    <string name="core_version">Core %1$s</string>
+</resources>
