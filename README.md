@@ -90,15 +90,27 @@ The core needs a stable [Rust toolchain](https://rustup.rs), which includes Carg
 
 ```sh
 cd core
-cargo build --workspace                                   # build
-cargo test --workspace                                    # run the tests
-cargo fmt --all -- --check                                # check formatting
-cargo clippy --workspace --all-targets -- -D warnings     # lint
+cargo build --workspace                                                  # build
+cargo test --workspace --all-features                                    # run the tests
+cargo fmt --all -- --check                                               # check formatting
+cargo clippy --workspace --all-targets --all-features -- -D warnings     # lint
 ```
 
 `cargo fmt --all` rewrites the files in place when the format check fails.
 
 CI runs the format check, the lint and the tests on every pull request. It also checks the license of every dependency against the list in `core/deny.toml` and fails on anything else, including GPL, AGPL and unknown licenses. To run that check locally, install [cargo-deny](https://github.com/EmbarkStudios/cargo-deny) and run `cargo deny check licenses` from the `core` folder.
+
+### Bindings
+
+The Swift and Kotlin APIs are generated from the Rust interface in `bindings` by [UniFFI](https://github.com/mozilla/uniffi-rs), pinned to version 0.33.0. There is one command per platform, run from the `core` folder:
+
+```sh
+cd core
+cargo bindgen kotlin     # Android: writes bindings/generated/kotlin
+cargo bindgen swift      # iOS: writes bindings/generated/swift
+```
+
+Each command builds the library first, so the generated code always matches it. The generated code is not committed.
 
 ### iOS app
 
@@ -112,7 +124,7 @@ Not added yet.
 
 ```
 /core        Rust workspace: decoder, library, dsp, transfer
-/bindings    UniFFI definitions and generated Swift and Kotlin code
+/bindings    UniFFI definitions; the Swift and Kotlin code is generated here
 /ios         SwiftUI app
 /android     Jetpack Compose app
 /docs        Architecture notes, decision records, format support, GIT_WORKFLOW.md
