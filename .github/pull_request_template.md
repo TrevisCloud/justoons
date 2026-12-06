@@ -8,7 +8,7 @@
 
 - [ ] Core: format check, lint and tests pass
 - [ ] Android: builds and unit tests pass
-- [ ] iOS: built and tested on the MacBook (required when this pull request touches iOS)
+- [ ] iOS: built and tested on the MacBook (required when this pull request touches iOS, the bindings or the core)
 - [ ] Not applicable: this pull request changes documentation or repository files only
 
 ## New dependencies

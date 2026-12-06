@@ -9,7 +9,7 @@ Justoons collects nothing.
 
 ## Network use
 
-Justoons makes no network calls, with one exception: **Wi-Fi transfer**. When you turn Wi-Fi transfer on, the app runs a small server on your device so that a computer on the same local network can upload music to it through a browser. The files go directly from your computer to your device. Nothing is sent to the internet, and the server stops when you turn the feature off.
+Justoons makes no network calls, with one exception: **Wi-Fi transfer**. When you turn Wi-Fi transfer on, the app runs a small server on your device so that a computer on the same local network can upload music to it through a browser. The files go directly from your computer to your device. Nothing is sent to the internet.
 
 ## Your music
 

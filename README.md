@@ -12,7 +12,7 @@ Screenshots will be added once the first screens exist.
 
 ## Features
 
-Every feature below is planned for the first release. None is built yet; the [roadmap](#roadmap) gives the order.
+Every feature below is planned for the first release. The [roadmap](#roadmap) gives the order and shows what is built.
 
 ### Core
 

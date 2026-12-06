@@ -4,7 +4,7 @@ A practical guide to a clean, linear-history workflow built around a single `mai
 
 The whole point of this workflow is a **readable, linear history on `main`** where every commit maps to one reviewed, shippable change. No merge-commit spaghetti, no half-baked work in shared history.
 
-> **How Justoons applies this guide.** Justoons has a single maintainer, and GitHub does not let an author approve their own pull request, so the "Require approvals" rule below is not turned on. The CI checks are the gate. iOS is not checked in CI: any pull request that touches iOS is built and tested on a Mac before it is merged.
+> **How Justoons applies this guide.** Justoons has a single maintainer, and GitHub does not let an author approve their own pull request, so the "Require approvals" rule below is not turned on. The CI checks are the gate. iOS is not checked in CI: any pull request that touches iOS, the bindings or the core is built and tested on a Mac before it is merged.
 
 ---
 
@@ -206,6 +206,8 @@ git branch -d feat/checkout-flow            # delete local branch
 git push origin --delete feat/checkout-flow # if GitHub didn't auto-delete it
 ```
 
+If `git branch -d` refuses with "not fully merged", that is expected after a squash merge: the squashed commit on `main` is a new commit, so Git cannot see that your branch landed. Once the PR shows as merged on GitHub, use `git branch -D feat/checkout-flow`.
+
 Enable "Automatically delete head branches" in repo settings so the remote branch is deleted for you.
 
 Then loop back to step 0 for the next slice.
@@ -248,7 +250,7 @@ The trade-off: rebasing rewrites commit hashes, which is why you need `--force-w
 On GitHub, **Settings → Branches → Add rule** for `main`:
 
 - ✅ Require a pull request before merging
-- ✅ Require approvals (1+)
+- ✅ Require approvals (1+) *(not enabled in Justoons; see the note at the top)*
 - ✅ Require status checks to pass (your CI)
 - ✅ Require branches to be up to date before merging *(this enforces the rebase)*
 - ✅ Require linear history *(this enforces squash/rebase merges — blocks merge commits)*
