@@ -1,0 +1,8 @@
+[bindings.kotlin]
+package_name = "com.treviscloud.justoons.core"
+cdylib_name = "justoons"
+
+[bindings.swift]
+module_name = "JustoonsCore"
+ffi_module_name = "JustoonsCoreFFI"
+ffi_module_filename = "JustoonsCoreFFI"

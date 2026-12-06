@@ -19,6 +19,9 @@ GoogleService-Info.plist
 
 # Rust
 target/
+
+# Generated Swift and Kotlin bindings: rebuilt with `cargo bindgen`
+bindings/generated/
 **/*.rs.bk
 
 # Android and Gradle
