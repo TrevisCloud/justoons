@@ -98,6 +98,8 @@ cargo clippy --workspace --all-targets -- -D warnings     # lint
 
 `cargo fmt --all` rewrites the files in place when the format check fails.
 
+CI runs the format check, the lint and the tests on every pull request. It also checks the license of every dependency against the list in `core/deny.toml` and fails on anything else, including GPL, AGPL and unknown licenses. To run that check locally, install [cargo-deny](https://github.com/EmbarkStudios/cargo-deny) and run `cargo deny check licenses` from the `core` folder.
+
 ### iOS app
 
 Not added yet. iOS builds and tests run on a Mac with Xcode.

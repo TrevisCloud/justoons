@@ -17,4 +17,6 @@ cargo fmt --all -- --check                                # check formatting
 cargo clippy --workspace --all-targets -- -D warnings     # lint
 ```
 
+`deny.toml` lists the licenses a dependency may have. CI fails on any other license.
+
 See the [roadmap](../README.md#roadmap) for status.
