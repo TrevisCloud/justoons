@@ -47,7 +47,8 @@ xcuserdata/
 
 # Audio: ignored everywhere so that no copyrighted music is committed by accident.
 # Test audio must be self-made or public domain and lives in a tests/fixtures folder,
-# which the last line of this block lets through.
+# which the last lines of this block let through. Only audio is let through there:
+# every other rule in this file still applies inside a fixtures folder.
 *.mp3
 *.flac
 *.wav
@@ -59,7 +60,17 @@ xcuserdata/
 *.aif
 *.aiff
 *.alac
-!**/tests/fixtures/**
+!**/tests/fixtures/**/*.mp3
+!**/tests/fixtures/**/*.flac
+!**/tests/fixtures/**/*.wav
+!**/tests/fixtures/**/*.ogg
+!**/tests/fixtures/**/*.opus
+!**/tests/fixtures/**/*.m4a
+!**/tests/fixtures/**/*.mp4
+!**/tests/fixtures/**/*.aac
+!**/tests/fixtures/**/*.aif
+!**/tests/fixtures/**/*.aiff
+!**/tests/fixtures/**/*.alac
 
 # Editors and operating systems
 .idea/
