@@ -121,7 +121,7 @@ Not added yet. iOS builds and tests run on a Mac with Xcode.
 The Android app needs, besides the Rust toolchain above:
 
 - JDK 21
-- The Android SDK. Gradle downloads the platform and the NDK version it needs when the SDK licenses are accepted
+- The Android SDK, with NDK version 27.1.12297006 installed from the SDK Manager. Gradle downloads the Android platform it needs when the SDK licenses are accepted
 - The Rust targets for Android:
 
 ```sh
