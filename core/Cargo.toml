@@ -1,0 +1,17 @@
+[workspace]
+resolver = "3"
+members = ["justoons-core"]
+
+[workspace.package]
+version = "0.1.0"
+edition = "2024"
+license = "GPL-3.0-only"
+authors = ["TrevisCloud"]
+repository = "https://github.com/TrevisCloud/justoons"
+publish = false
+
+[workspace.lints.rust]
+missing_docs = "warn"
+
+[workspace.lints.clippy]
+all = { level = "warn", priority = -1 }

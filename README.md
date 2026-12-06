@@ -82,11 +82,21 @@ AAC, M4A and MP4 audio, including ALAC inside M4A, are decoded by the platform d
 
 ## Build instructions
 
-There is nothing to build yet. Each part gets its build, test and lint commands here in the pull request that adds it.
+Each part gets its build, test and lint commands here in the pull request that adds it.
 
 ### Core
 
-Not added yet.
+The core needs a stable [Rust toolchain](https://rustup.rs), which includes Cargo, `rustfmt` and Clippy. Run every command from the `core` folder:
+
+```sh
+cd core
+cargo build --workspace                                   # build
+cargo test --workspace                                    # run the tests
+cargo fmt --all -- --check                                # check formatting
+cargo clippy --workspace --all-targets -- -D warnings     # lint
+```
+
+`cargo fmt --all` rewrites the files in place when the format check fails.
 
 ### iOS app
 
@@ -125,5 +135,12 @@ Not added yet.
 Copyright (C) 2026 TrevisCloud.
 
 Justoons is free software, licensed under the GNU General Public License, version 3 only (`GPL-3.0-only`). The full text is in [LICENSE](LICENSE).
+
+Every Rust, Swift and Kotlin source file starts with the same two-line header:
+
+```
+// SPDX-License-Identifier: GPL-3.0-only
+// Copyright (C) 2026 TrevisCloud
+```
 
 See also [CONTRIBUTING.md](CONTRIBUTING.md), [PRIVACY.md](PRIVACY.md), [CHANGELOG.md](CHANGELOG.md) and the [Git workflow](docs/GIT_WORKFLOW.md).

@@ -7,3 +7,4 @@ All notable changes to Justoons are recorded here, with one entry per release.
 ### Added
 
 - Repository skeleton: folder layout, license, README, contributing and privacy notes, pull request template and Git workflow guide.
+- Rust workspace in `core` with the `justoons-core` crate, which exposes `version()`.
